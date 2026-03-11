@@ -1,0 +1,157 @@
+/*====================
+    VARIAVEIS
+====================*/
+@bg-img: url("../images/fundo.jpg");
+@overlay: rgba(0, 0, 0, 0.65); // O tom escuro que você definiu
+
+@cor-primaria: #12579c;
+@cor-secundaria: #1f1f1f;
+@cor-botao: #070707;
+@cor-hover: lighten(@cor-primaria, 10%);
+@cor-limpar: #f32e3f;
+@cor-texto: #f9f5f5;
+
+@fonte-titulo: 'Atkinson', sans-serif;
+@fonte-texto: 'Roboto', sans-serif;
+
+@radius: 14px;
+@sombra: 0 15px 40px rgba(0, 0, 0, 0.5);
+
+/*===============
+    RESET
+================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================
+    BODY
+===================== */
+body {
+    min-height: 100vh;
+    font-family: @fonte-texto;
+    color: @cor-texto; // Ajustado para texto claro se houver algo fora da calculadora
+
+    // A mágica acontece aqui: Overlay + Imagem
+    background: linear-gradient(@overlay, @overlay), @bg-img;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; // Mantém o fundo fixo ao rolar em telas pequenas
+
+    display: flex;
+    flex-direction: column; // Garante que Header e Calculadora fiquem um sob o outro
+    justify-content: center;
+    align-items: center;
+}
+
+/* =====================
+    HEADER
+===================== */
+header {
+    text-align: center;
+
+    h1 {
+        font-family: @fonte-titulo;
+        font-weight: bolder;
+        margin-bottom: 25px;
+        letter-spacing: 2px;
+        color: @cor-texto; // Título branco para contrastar com o fundo escuro
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+}
+
+/* =====================
+    CALCULADORA
+===================== */
+.calculadora {
+    background: @cor-secundaria;
+    padding: 20px;
+    border-radius: @radius;
+    box-shadow: @sombra;
+    width: 340px;
+    max-width: 90vw;
+}
+
+/* =====================
+    DISPLAY
+===================== */
+#display {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    text-align: right;
+    border-radius: @radius;
+    border: none;
+    background: @cor-texto;
+    color: #0a0a0a;
+    font-family: @fonte-titulo;
+    outline: none; // Remove a borda azul ao clicar
+}
+
+/* =====================
+    BOTOES
+===================== */
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+
+    button {
+        background: @cor-botao;
+        border: none;
+        border-radius: @radius;
+        padding: 15px;
+        font-size: 1rem;
+        color: @cor-texto;
+        cursor: pointer;
+        transition: all 0.25s ease;
+
+        &:hover {
+            background: @cor-hover;
+            transform: translateY(-2px);
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+
+        &.limpar {
+            grid-column: span 4;
+            background: @cor-limpar;
+
+            &:hover {
+                background: lighten(@cor-limpar, 10%);
+            }
+        }
+
+        &.igual {
+            background: @cor-primaria;
+            
+            &:hover {
+                background: lighten(@cor-primaria, 5%);
+            }
+        }
+    }
+}
+
+/* =====================
+    RESPONSIVO
+===================== */
+@media (max-width: 480px) {
+    .calculadora {
+        padding: 15px;
+    }
+
+    #display {
+        font-size: 1.5rem;
+    }
+
+    .botoes button {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+}
